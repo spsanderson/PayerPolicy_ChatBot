@@ -84,7 +84,7 @@ def retrieve_lexical(
             continue
         score = sum(
             math.log((total + 1) / (frequencies[token] + 1)) + 1
-            for token in overlap
+            for token in sorted(overlap)
         ) / math.sqrt(max(chunk.word_count, 1))
         hits.append(LexicalHit(chunk=chunk, score=score))
     hits.sort(key=lambda hit: (
