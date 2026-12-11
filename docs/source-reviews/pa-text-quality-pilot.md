@@ -1,8 +1,10 @@
 # PA text-quality pilot — local-only
 
-Status: automatic sample approved and executed November 8, 2026. Twelve
-pages were extracted and saved; independent disk readback passed. Local
-human visual review remains pending. This is not an accuracy verdict.
+Status: The bounded text-quality gate passed for the reviewed twelve-page sample; human visual sign-off remains absent for five AI-flagged pages. The subsequent bounded Pennsylvania chunking/retrieval pilot completed its human-reviewed lexical evaluation. The retrieval pilot is not approved for production indexing, embeddings, hosted retrieval, or answer generation.
+
+The sections below retain the dated evidence and limitations from the original
+text-quality work. The current status is stated here so historical open-gate
+language is not mistaken for the final bounded-sample result.
 
 ## Approved boundary
 
@@ -75,19 +77,22 @@ extraction JSON remains in the library's separate `derived/` tree.
   PDF viewing copies remained consistent with the saved pilot evidence.
 - Policy text and page images were not returned to the model.
 
-## Remaining completion criteria
+## Remaining human-review limitation
 
-- Complete local page-by-page visual review of omissions, order, negations,
-  quantities, footnotes, and table relationships.
-- Classify each reviewed page as usable, usable with caveats, not usable, or
-  not reviewed; retain unreviewed gaps explicitly.
-- Report whether this sample supports a bounded citation-preserving chunking
-  experiment, exposes a specific extraction defect, or remains inconclusive.
+Human visual sign-off remains absent for five AI-flagged pages:
 
-Keep detailed text and review artifacts outside Git. Repository reporting uses
-metadata, page references, and issue categories without copying policy text.
-No OCR, indexing, embeddings, chat, production UI, or new dependencies are
-included. A nonempty extraction is not evidence of accuracy.
+- certificate physical pages 1 and 165;
+- amendments physical pages 1 and 6;
+- Empire Plan report physical page 1.
+
+The bounded text-quality gate nevertheless passed for this reviewed sample using
+separate corrected-derived artifacts and local-AI comparison. Local-AI review is
+not a substitute for human visual sign-off, and the remaining limitation must
+stay explicit.
+
+The later bounded chunking/retrieval pilot is documented separately and was
+completed only as an exploratory lexical evaluation. It does not establish
+document-wide coverage or production retrieval quality.
 
 ## Spacing investigation and follow-up checks — November 14, 2026
 
@@ -233,8 +238,32 @@ existing local Ollama model and is not human sign-off.
 
 The final report is outside Git at
 `flagged-page-gate-20261118-final.json`. The bounded text-quality gate is now
-**passed for this reviewed sample**. The bounded chunking/retrieval pilot is
-eligible as the next development phase, subject to its own validation of chunk
-boundaries, structure preservation, page provenance, citations, and retrieval
-quality. Document-wide production indexing and a full RAG rollout remain out
-of scope and unapproved.
+**passed for this reviewed sample**. The bounded chunking/retrieval pilot then
+completed its implementation, human query review, and bounded lexical
+evaluation; its results and limitations are recorded in the reconciled status
+section below. Document-wide production indexing and a full RAG rollout remain
+out of scope and unapproved.
+
+## Reconciled bounded retrieval pilot status — December 10, 2026
+
+The approved pilot remained limited to the three documents and twelve physical
+pages described above. It completed implementation, human query review, and a
+bounded deterministic lexical evaluation. The human-reviewed evaluation
+reported:
+
+- Recall@1: **0.4**
+- Recall@3: **1.0**
+- Citation accuracy: **0.4**
+- No-evidence accuracy: **0.0**
+
+The lexical baseline usually found the expected chunk in the top three but
+ranked it first for only four of ten answerable queries. It returned unsupported
+hits for both deliberate no-evidence queries. These are exploratory pilot
+findings, not production thresholds. The query set, chunk artifact, and
+human-reviewed evaluation report remain external derived artifacts with their
+hashes recorded in `docs/data/pa-pilot-query-set-summary.json`.
+
+Keep detailed policy text and review artifacts outside Git. Repository reporting
+uses metadata, page references, and issue categories without copying policy
+text. No OCR, embeddings, hosted retrieval, answer generation, production UI,
+new dependencies, or document-wide indexing are included in this pilot.
